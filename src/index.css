@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6f9;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Exact physical A4 sheet and 9.2cm x 3.2cm token geometry */
+.a4-sheet {
+  width: 21cm;
+  min-height: 29.7cm;
+  height: 29.7cm;
+  padding: 1.5cm 1.1cm 1.4cm 1.1cm;
+  box-sizing: border-box;
+  background: #ffffff;
+  position: relative;
+}
+
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 9.2cm);
+  grid-template-rows: repeat(5, 3.2cm);
+  column-gap: 0.4cm;
+  row-gap: 1.1cm;
+  justify-content: center;
+  align-content: start;
+}
+
+.token-card {
+  width: 9.2cm;
+  height: 3.2cm;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Vertical top-to-bottom text on right edge */
+.vertical-role-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.preview-zoom-60 {
+  zoom: 0.6;
+}
+
+.preview-zoom-75 {
+  zoom: 0.75;
+}
+
+.preview-zoom-90 {
+  zoom: 0.9;
+}
+
+.preview-zoom-100 {
+  zoom: 1;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 21cm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-workspace {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .print-zoom-wrapper {
+    zoom: 1 !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .a4-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
